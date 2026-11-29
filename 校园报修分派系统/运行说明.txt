@@ -1,0 +1,43 @@
+校园报修工单自动分派系统
+
+一、启动程序
+先解压整个压缩包，在本文件所在目录打开终端。Python 3.9 或更高版本即可运行离线分类和评估，无需安装第三方包。
+
+python dispatch.py
+
+输入一条报修描述，按回车查看队列、已知特征种数和前两类对数得分。直接回车结束。判断指定文本也可以使用单条命令。
+
+python dispatch.py predict "灯管坏了"
+
+预期结果为 B 电气，命中 4 种已知特征。默认分类器采用单字多项式朴素贝叶斯。
+
+二、复算报告的结果
+
+python dispatch.py evaluate
+
+程序读取 data/train.tsv 的 60 条自编训练工单和 data/test.tsv 的 40 条独立编写的测试工单。它执行训练集留一验证，重新预测三种传统方法，并读取已保存的大模型原始预测重算两种提示下的指标。若需保留已有汇总，可指定另一个目录。
+
+python dispatch.py evaluate --out 复算结果
+
+results/predictions.tsv  逐条参考标签、分组、原文和各方法预测
+results/metrics.json      准确率、宏平均 F1、逐类指标、混淆矩阵和分组正确数
+results/training_loo.json 训练集留一验证的独立汇总
+results/llm.jsonl         本地模型逐次生成的原文与程序解析的标签
+results/llm.meta.json     模型名称、运行环境、量化与生成设置
+prompts.json              公用系统提示、简短提示和业务规则提示
+
+类别 A 为水务，B 为电气，C 为网络，D 为门窗家具及固定设施，E 为人工复核。测试集四种表达分组各 10 条。数据为课程自编模拟文本，不含真实报修记录。宏平均 F1 是 A 至 E 五类 F1 的算术平均。非法模型输出按错分计入准确率和参考类的漏判。
+
+三、重新运行大模型（可选）
+报告数字的复算不需要模型权重。若要重新生成原始答案，需另备 Qwen/Qwen2.5-7B-Instruct 的完整本地权重目录和支持 bitsandbytes 四位计算的 NVIDIA CUDA 环境；模型权重未放入课程压缩包。模型官方页面如下。
+https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+
+本次实验所用模型的本地下载元数据记录了如下 Hugging Face 快照版本。
+a09a35458c702b33eeacc393d103063234e8bc28
+
+实测环境的确切软件版本见 results/llm.meta.json。权重目录应包含 config.json、分词器文件和全部 safetensors 分片。示例命令中的路径请替换成本机目录。
+
+python run_llm.py --model "D:/models/Qwen2.5-7B-Instruct" --output "复算结果/llm.jsonl"
+python dispatch.py evaluate --llm-log "复算结果/llm.jsonl" --out "复算结果"
+
+默认每批 4 条，贪心生成，最多 5 个新 token。输出仅去除首尾空白，答案若不恰好为 A 到 E 的单个大写字母，记为 INVALID。每条工单独立构造对话。保存至指定目录可保留包内实测记录。不同精度、库版本或硬件可能改变个别输出。

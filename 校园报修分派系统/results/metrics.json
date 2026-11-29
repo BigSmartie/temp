@@ -1,0 +1,396 @@
+{
+  "keyword": {
+    "n": 40,
+    "correct": 21,
+    "accuracy": 0.525,
+    "macro_f1": 0.5088982128982129,
+    "classes": {
+      "A": {
+        "correct": 3,
+        "support": 8,
+        "predicted": 5,
+        "precision": 0.6,
+        "recall": 0.375,
+        "f1": 0.46153846153846156
+      },
+      "B": {
+        "correct": 3,
+        "support": 8,
+        "predicted": 5,
+        "precision": 0.6,
+        "recall": 0.375,
+        "f1": 0.46153846153846156
+      },
+      "C": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.7,
+        "recall": 0.875,
+        "f1": 0.7777777777777778
+      },
+      "D": {
+        "correct": 2,
+        "support": 8,
+        "predicted": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.25,
+        "f1": 0.36363636363636365
+      },
+      "E": {
+        "correct": 6,
+        "support": 8,
+        "predicted": 17,
+        "precision": 0.35294117647058826,
+        "recall": 0.75,
+        "f1": 0.48
+      }
+    },
+    "matrix": {
+      "A": {
+        "A": 3,
+        "E": 4,
+        "B": 1
+      },
+      "B": {
+        "B": 3,
+        "E": 3,
+        "D": 1,
+        "C": 1
+      },
+      "C": {
+        "C": 7,
+        "B": 1
+      },
+      "D": {
+        "D": 2,
+        "E": 4,
+        "C": 1,
+        "A": 1
+      },
+      "E": {
+        "E": 6,
+        "A": 1,
+        "C": 1
+      }
+    },
+    "groups": {
+      "直述": 10,
+      "口语": 4,
+      "背景干扰": 4,
+      "边界": 3
+    }
+  },
+  "unigram": {
+    "n": 40,
+    "correct": 31,
+    "accuracy": 0.775,
+    "macro_f1": 0.7607809184279772,
+    "classes": {
+      "A": {
+        "correct": 8,
+        "support": 8,
+        "predicted": 12,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "B": {
+        "correct": 6,
+        "support": 8,
+        "predicted": 6,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "C": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.7,
+        "recall": 0.875,
+        "f1": 0.7777777777777778
+      },
+      "D": {
+        "correct": 3,
+        "support": 8,
+        "predicted": 3,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454
+      },
+      "E": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 9,
+        "precision": 0.7777777777777778,
+        "recall": 0.875,
+        "f1": 0.8235294117647058
+      }
+    },
+    "matrix": {
+      "A": {
+        "A": 8
+      },
+      "B": {
+        "B": 6,
+        "A": 1,
+        "C": 1
+      },
+      "C": {
+        "C": 7,
+        "E": 1
+      },
+      "D": {
+        "D": 3,
+        "E": 1,
+        "A": 3,
+        "C": 1
+      },
+      "E": {
+        "E": 7,
+        "C": 1
+      }
+    },
+    "groups": {
+      "直述": 10,
+      "口语": 8,
+      "背景干扰": 7,
+      "边界": 6
+    }
+  },
+  "uni_bigram": {
+    "n": 40,
+    "correct": 29,
+    "accuracy": 0.725,
+    "macro_f1": 0.699562137209196,
+    "classes": {
+      "A": {
+        "correct": 8,
+        "support": 8,
+        "predicted": 14,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273
+      },
+      "B": {
+        "correct": 5,
+        "support": 8,
+        "predicted": 5,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692307692307693
+      },
+      "C": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.7,
+        "recall": 0.875,
+        "f1": 0.7777777777777778
+      },
+      "D": {
+        "correct": 2,
+        "support": 8,
+        "predicted": 2,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "E": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 9,
+        "precision": 0.7777777777777778,
+        "recall": 0.875,
+        "f1": 0.8235294117647058
+      }
+    },
+    "matrix": {
+      "A": {
+        "A": 8
+      },
+      "B": {
+        "B": 5,
+        "A": 2,
+        "C": 1
+      },
+      "C": {
+        "C": 7,
+        "E": 1
+      },
+      "D": {
+        "D": 2,
+        "A": 4,
+        "E": 1,
+        "C": 1
+      },
+      "E": {
+        "E": 7,
+        "C": 1
+      }
+    },
+    "groups": {
+      "直述": 10,
+      "口语": 6,
+      "背景干扰": 7,
+      "边界": 6
+    }
+  },
+  "short": {
+    "n": 40,
+    "correct": 30,
+    "accuracy": 0.75,
+    "macro_f1": 0.749270990447461,
+    "classes": {
+      "A": {
+        "correct": 8,
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888
+      },
+      "B": {
+        "correct": 5,
+        "support": 8,
+        "predicted": 9,
+        "precision": 0.5555555555555556,
+        "recall": 0.625,
+        "f1": 0.5882352941176471
+      },
+      "C": {
+        "correct": 5,
+        "support": 8,
+        "predicted": 8,
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1": 0.625
+      },
+      "D": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 8,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875
+      },
+      "E": {
+        "correct": 5,
+        "support": 8,
+        "predicted": 5,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692307692307693
+      }
+    },
+    "matrix": {
+      "A": {
+        "A": 8
+      },
+      "B": {
+        "B": 5,
+        "A": 1,
+        "D": 1,
+        "C": 1
+      },
+      "C": {
+        "C": 5,
+        "B": 3
+      },
+      "D": {
+        "D": 7,
+        "C": 1
+      },
+      "E": {
+        "E": 5,
+        "B": 1,
+        "A": 1,
+        "C": 1
+      }
+    },
+    "groups": {
+      "直述": 10,
+      "口语": 8,
+      "背景干扰": 6,
+      "边界": 6
+    }
+  },
+  "rules": {
+    "n": 40,
+    "correct": 33,
+    "accuracy": 0.825,
+    "macro_f1": 0.8244444444444443,
+    "classes": {
+      "A": {
+        "correct": 8,
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888
+      },
+      "B": {
+        "correct": 6,
+        "support": 8,
+        "predicted": 8,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "C": {
+        "correct": 6,
+        "support": 8,
+        "predicted": 8,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "D": {
+        "correct": 7,
+        "support": 8,
+        "predicted": 7,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333
+      },
+      "E": {
+        "correct": 6,
+        "support": 8,
+        "predicted": 7,
+        "precision": 0.8571428571428571,
+        "recall": 0.75,
+        "f1": 0.8
+      }
+    },
+    "matrix": {
+      "A": {
+        "A": 8
+      },
+      "B": {
+        "B": 6,
+        "A": 1,
+        "C": 1
+      },
+      "C": {
+        "C": 6,
+        "B": 2
+      },
+      "D": {
+        "D": 7,
+        "E": 1
+      },
+      "E": {
+        "E": 6,
+        "A": 1,
+        "C": 1
+      }
+    },
+    "groups": {
+      "直述": 10,
+      "口语": 8,
+      "背景干扰": 9,
+      "边界": 6
+    }
+  }
+}

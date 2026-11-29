@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "python": "3.12.14",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0"
+  },
+  "quantization": "NF4, double quantization, float16 compute",
+  "batch_size": 4,
+  "max_new_tokens": 5,
+  "do_sample": false
+}
